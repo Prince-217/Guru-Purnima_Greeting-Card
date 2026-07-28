@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Guru Purnima</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Cinzel:wght@600;700;800&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #2c1a4d 0%, #110926 70%, #080314 100%);
+            font-family: 'Montserrat', sans-serif;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(243, 156, 18, 0.25) 0%, rgba(0, 0, 0, 0) 70%);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .header-title {
+            font-family: 'Yatra One', cursive;
+            color: #ffca28;
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 25px;
+            text-shadow: 0 0 20px rgba(255, 202, 40, 0.6), 0 4px 10px rgba(0, 0, 0, 0.9);
+            letter-spacing: 1px;
+            z-index: 1;
+        }
+
+        .card-container {
+            width: 360px;
+            height: 520px;
+            perspective: 1200px;
+            cursor: pointer;
+            z-index: 1;
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 24px;
+        }
+
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-front,
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 35px 25px;
+            text-align: center;
+            border: 2px solid rgba(255, 215, 0, 0.4);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8),
+                inset 0 0 30px rgba(255, 215, 0, 0.15);
+        }
+
+        .card-front {
+            background: linear-gradient(145deg, #1f1335, #341845);
+            color: #ffffff;
+        }
+
+        .icon-box {
+            width: 95px;
+            height: 95px;
+            background: rgba(255, 202, 40, 0.1);
+            border: 2px solid rgba(255, 202, 40, 0.6);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+            box-shadow: 0 0 30px rgba(255, 202, 40, 0.3);
+        }
+
+        .icon-box i {
+            font-size: 45px;
+            color: #ffca28;
+            filter: drop-shadow(0 0 10px rgba(255, 202, 40, 0.7));
+        }
+
+        .front-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: #ffca28;
+            letter-spacing: 2px;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+        }
+
+        .front-subtitle {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.2rem;
+            color: #ffe082;
+            margin-top: -5px;
+        }
+
+        .click-hint {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 202, 40, 0.15);
+            border: 1px solid rgba(255, 202, 40, 0.4);
+            padding: 10px 20px;
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+            animation: pulse 2s infinite;
+        }
+
+        .card-back {
+            background: linear-gradient(145deg, #180d2b, #2b1238);
+            color: #f8f9fa;
+            transform: rotateY(180deg);
+        }
+
+        .back-icon {
+            font-size: 30px;
+            color: #ffca28;
+        }
+
+        .sanskrit-shlok {
+            font-family: 'Yatra One', cursive;
+            font-size: 1.1rem;
+            color: #ffe082;
+            line-height: 1.7;
+            letter-spacing: 0.5px;
+            border-bottom: 1px dashed rgba(255, 202, 40, 0.4);
+            padding-bottom: 15px;
+            margin: 10px 0;
+            text-shadow: 0 0 8px rgba(255, 202, 40, 0.3);
+        }
+
+        .message {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: #e0e0e0;
+            font-weight: 300;
+        }
+
+        .from-tag {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8rem;
+            color: #ffca28;
+            margin-top: 5px;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 202, 40, 0.4);
+            }
+
+            70% {
+                transform: scale(1.04);
+                box-shadow: 0 0 0 12px rgba(255, 202, 40, 0);
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 202, 40, 0);
+            }
+        }
+
+        .footer-text {
+            margin-top: 30px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            z-index: 1;
+        }
+
+        @media (max-width: 400px) {
+            .card-container {
+                width: 310px;
+                height: 480px;
+            }
+
+            .header-title {
+                font-size: 1.7rem;
+            }
+
+            .sanskrit-shlok {
+                font-size: 0.98rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 class="header-title">॥ ૐ શ્રી ગુરુભ્યો નમઃ ॥</h1>
+
+    <div class="card-container" onclick="flipCard()">
+        <div class="card" id="greetingCard">
+
+            <div class="card-front">
+                <div class="icon-box">
+                    <i class="fa-solid fa-hands-praying"></i>
+                </div>
+                <div>
+                    <h2 class="front-title">HAPPY GURU PURNIMA</h2>
+                    <p class="front-subtitle">Honoring the Light of Knowledge</p>
+                </div>
+                <div class="click-hint">
+                    <i class="fa-solid fa-hand-pointer"></i> Tap To Open
+                </div>
+            </div>
+
+            <div class="card-back">
+                <div class="back-icon">
+                    <i class="fa-solid fa-feather-pointed"></i>
+                </div>
+
+                <p class="sanskrit-shlok">
+                    ગુરુર્બ્રહ્મા ગુરુર્વિષ્ણુઃ ગુરુર્દેવો મહેશ્વરઃ ।<br>
+                    ગુરુઃ સાક્ષાત્ પરં બ્રહ્મા તસ્મૈ શ્રી ગુરવે નમઃ ॥
+                </p>
+
+                <p class="message">
+                    Thank you, Respected Sir, for your invaluable wisdom, constant support, and selfless guidance. You
+                    have not only taught lessons from books, but also inspired us to be better individuals.
+                </p>
+
+                <div class="from-tag">
+                    - With Deep Respect & Gratitude
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <p class="footer-text">Blessed Guru Purnima Wishes</p>
+
+    <script>
+        function flipCard() {
+            const card = document.getElementById('greetingCard');
+            card.classList.toggle('flipped');
+        }
+    </script>
+</body>
+
+</html>
